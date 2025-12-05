@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guilin Trip Itinerary · 9–12 December</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: #222;
+      background-color: #f3f4f6;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 26px 34px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e5e7eb;
+    }
+
+    .header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .trip-meta {
+      font-size: 0.9rem;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .subtitle {
+      margin: 10px 0 22px;
+      color: #4b5563;
+      font-size: 0.93rem;
+    }
+
+    .subtitle strong {
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 18px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .tab-button:hover {
+      background: #e5e7eb;
+    }
+
+    .tab-button.active {
+      background: #0f766e;
+      color: white;
+      box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.4);
+    }
+
+    .tab-info {
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* Tables */
+    .day-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 14px;
+      overflow: hidden;
+      display: none; /* default hidden, JS will show active */
+      background: #fff;
+    }
+
+    .day-table.active {
+      display: table;
+    }
+
+    thead {
+      background: linear-gradient(90deg, #0f766e, #0ea5e9);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    tbody tr:hover {
+      background: #eff6ff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #ecfeff;
+      color: #0f766e;
+      border: 1px solid #a5f3fc;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid;
+      gap: 4px;
+    }
+
+    .topic-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+
+    .topic-transport {
+      background: #ecfeff;
+      border-color: #67e8f9;
+      color: #155e75;
+    }
+    .topic-transport::before {
+      background: #06b6d4;
+    }
+
+    .topic-meal {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #854d0e;
+    }
+    .topic-meal::before {
+      background: #eab308;
+    }
+
+    .topic-sharing {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: #3730a3;
+    }
+    .topic-sharing::before {
+      background: #6366f1;
+    }
+
+    .topic-workshop {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #166534;
+    }
+    .topic-workshop::before {
+      background: #22c55e;
+    }
+
+    .topic-activity {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    .topic-activity::before {
+      background: #ef4444;
+    }
+
+    .topic-break {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+      color: #4b5563;
+    }
+    .topic-break::before {
+      background: #6b7280;
+    }
+
+    .venue-sub {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 16px 12px 22px;
+      }
+
+      th, td {
+        font-size: 0.8rem;
+        padding: 8px 8px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .header-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .trip-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-line">
+      <h1>Guilin Trip Itinerary</h1>
+      <div class="trip-meta">
+        9–12 December<br />
+        Integral Visit · Team Building · Guilin City Experience
+      </div>
+    </div>
+
+    <p class="subtitle">
+      Use the tabs below to view the agenda for each day.  
+      The schedule is organised by <strong>Date</strong>, <strong>Time</strong>, <strong>Duration</strong>, <strong>Topic</strong>, <strong>Contents</strong> and <strong>Venue</strong>.
+    </p>
+
+    <!-- Day Tabs -->
+    <div class="tabs">
+      <button class="tab-button active" data-day="day1">Day 1 – Arrival & Integral Immersion</button>
+      <button class="tab-button" data-day="day2">Day 2 – Leadership & Workshop</button>
+      <button class="tab-button" data-day="day3">Day 3 – Guilin Experience & Return</button>
+    </div>
+
+    <p class="tab-info" id="tab-info-text">
+      Currently viewing <span class="badge">Day 1 – Arrival & Integral Immersion</span>
+    </p>
+
+    <!-- Day 1 Table -->
+    <table class="day-table active" id="day1">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Duration</th>
+          <th>Topic</th>
+          <th>Contents</th>
+          <th>Venue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>9 Dec</td>
+          <td>08:07 – 12:25</td>
+          <td>4 hours</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>High-speed rail: Hong Kong → Guilinxi (Train G6080).</td>
+          <td>High-speed rail (Hong Kong → Guilinxi)</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>12:45 – 13:30</td>
+          <td>45 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer: Guilin West Station → Integral campus.</td>
+          <td>Coach (Guilin West → Integral)</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>13:30 – 14:30</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-meal">Lunch</span>
+          </td>
+          <td>
+            Welcome lunch at Integral Canteen.  
+            <div class="venue-sub"><strong>Note:</strong> Store personal belongings in Jingsiyuan Lecture Hall (精思苑报告厅).</div>
+          </td>
+          <td>
+            Integral Canteen<br />
+            <span class="venue-sub">精思苑报告厅 (for belongings)</span>
+          </td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>14:30 – 16:00</td>
+          <td>1.5 hours</td>
+          <td>
+            <span class="topic-pill topic-activity">Tour</span>
+          </td>
+          <td>Guided tour of Integral, including key facilities and sustainability initiatives.</td>
+          <td>Integral Campus</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>16:15 – 17:00</td>
+          <td>45 mins</td>
+          <td>
+            <span class="topic-pill topic-sharing">Sharing</span>
+          </td>
+          <td>Corporate stories sharing – company background, milestones and culture.</td>
+          <td>Jingsiyuan Lecture Hall (精思苑报告厅)</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>17:00 – 17:15</td>
+          <td>15 mins</td>
+          <td>
+            <span class="topic-pill topic-break">Break</span>
+          </td>
+          <td>Coffee / refreshment break.</td>
+          <td>–</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>17:15 – 18:15</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-sharing">Sharing</span>
+          </td>
+          <td>Brand team sharing – brand vision, positioning and key initiatives.</td>
+          <td>Jingsiyuan Lecture Hall (精思苑报告厅)</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>18:15 – 19:15</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer from Integral to downtown Guilin.</td>
+          <td>Coach</td>
+        </tr>
+        <tr>
+          <td>9 Dec</td>
+          <td>19:15 – 20:15</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-meal">Dinner</span>
+          </td>
+          <td>Welcome team dinner.</td>
+          <td>Shui Yun Xuan · Zhiwei (水云轩·知味)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Day 2 Table -->
+    <table class="day-table" id="day2">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Duration</th>
+          <th>Topic</th>
+          <th>Contents</th>
+          <th>Venue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>10 Dec</td>
+          <td>08:10 – 08:20</td>
+          <td>10 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Dormitory → Integral campus.</td>
+          <td>Coach</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>08:20 – 09:00</td>
+          <td>40 mins</td>
+          <td>
+            <span class="topic-pill topic-meal">Breakfast</span>
+          </td>
+          <td>
+            Breakfast at Integral Canteen.  
+            <div class="venue-sub"><strong>Note:</strong> Pre-order on Day 1 via the app.</div>
+          </td>
+          <td>Integral Canteen</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>09:00 – 12:00</td>
+          <td>3 hours</td>
+          <td>
+            <span class="topic-pill topic-sharing">Conference</span>
+          </td>
+          <td>Leadership and functions sharing – business overview and key departments.</td>
+          <td>Jingsiyuan Lecture Hall (精思苑报告厅)</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>12:00 – 13:00</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-meal">Lunch</span>
+          </td>
+          <td>
+            Lunch at Integral Canteen.  
+            <div class="venue-sub"><strong>Note:</strong> Pre-order on Day 1 via the app.</div>
+          </td>
+          <td>Integral Canteen</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>13:00 – 16:00</td>
+          <td>3 hours</td>
+          <td>
+            <span class="topic-pill topic-workshop">Workshop</span>
+          </td>
+          <td>Interactive team workshop – collaboration, problem-solving and reflection.</td>
+          <td>Jingsiyuan Lecture Hall (精思苑报告厅)</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>16:00 – 17:00</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-break">Break</span>
+          </td>
+          <td>Afternoon break / reset.</td>
+          <td>–</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>17:00 – 18:00</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer to downtown Guilin.</td>
+          <td>Coach</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>18:00 – 19:00</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-meal">Dinner</span>
+          </td>
+          <td>Team dinner.</td>
+          <td>Chunzhuang Guiyu Tea House (春庄桂语茶叙)</td>
+        </tr>
+        <tr>
+          <td>10 Dec</td>
+          <td>19:00 – 21:30</td>
+          <td>2.5 hours</td>
+          <td>
+            <span class="topic-pill topic-activity">Team Activity</span>
+          </td>
+          <td>Evening river cruise – sightseeing and team bonding.</td>
+          <td>River cruise (Guilin)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Day 3 Table -->
+    <table class="day-table" id="day3">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Duration</th>
+          <th>Topic</th>
+          <th>Contents</th>
+          <th>Venue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>11 Dec</td>
+          <td>07:30 – 07:45</td>
+          <td>15 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer: Longguang Apartment → Shi Ru Duo Yi Hall (十如朵颐厅).</td>
+          <td>Shi Ru Duo Yi Hall (十如朵颐厅)</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>07:45 – 08:15</td>
+          <td>30 mins</td>
+          <td>
+            <span class="topic-pill topic-meal">Breakfast</span>
+          </td>
+          <td>Breakfast.</td>
+          <td>Shi Ru Duo Yi Hall (十如朵颐厅)</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>08:15 – 12:00</td>
+          <td>3 hours 45 mins</td>
+          <td>
+            <span class="topic-pill topic-activity">Team Activity</span>
+          </td>
+          <td>Outdoor team activities at Yuzhiyuan Park (愚自乐园).</td>
+          <td>Yuzhiyuan Park (愚自乐园)</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>12:00 – 12:30</td>
+          <td>30 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer to Hetian Garden (Yizhong Branch).</td>
+          <td>Hetian Garden (Yizhong Branch, 禾田苑（一中店）)</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>12:30 – 13:30</td>
+          <td>1 hour</td>
+          <td>
+            <span class="topic-pill topic-meal">Lunch</span>
+          </td>
+          <td>Farewell lunch at Hetian Garden (Yizhong Branch).</td>
+          <td>Hetian Garden (Yizhong Branch, 禾田苑（一中店）)</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>13:30 – 14:20</td>
+          <td>50 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>Coach transfer: Hetian Garden → Guilinxi Railway Station.</td>
+          <td>Guilinxi Railway Station</td>
+        </tr>
+        <tr>
+          <td>11 Dec</td>
+          <td>15:43 – 18:56</td>
+          <td>3 hours 13 mins</td>
+          <td>
+            <span class="topic-pill topic-transport">Transportation</span>
+          </td>
+          <td>High-speed rail G2963: Guilinxi → Hong Kong West Kowloon.</td>
+          <td>High-speed rail (G2963)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-button");
+    const tables = document.querySelectorAll(".day-table");
+    const infoText = document.getElementById("tab-info-text");
+
+    const dayLabels = {
+      day1: "Day 1 – Arrival & Integral Immersion",
+      day2: "Day 2 – Leadership & Workshop",
+      day3: "Day 3 – Guilin Experience & Return"
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const day = btn.getAttribute("data-day");
+
+        // Update active button
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        // Show selected table
+        tables.forEach((table) => {
+          if (table.id === day) {
+            table.classList.add("active");
+          } else {
+            table.classList.remove("active");
+          }
+        });
+
+        // Update info text
+        infoText.innerHTML =
+          'Currently viewing <span class="badge">' + dayLabels[day] + "</span>";
+      });
+    });
+  </script>
+</body>
+</html>
